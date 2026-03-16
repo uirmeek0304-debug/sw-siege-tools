@@ -1,0 +1,80 @@
+{
+  "pickedPath": "root.results",
+  "rawCount": 2957,
+  "awakenedCount": 1041,
+  "matchedCount": 1041,
+  "missingCount": 0,
+  "rawSample": {
+    "id": 1,
+    "url": "https://swarfarm.com/api/v2/monsters/1/?format=json",
+    "bestiary_slug": "12302-fire-forest-keeper",
+    "com2us_id": 12302,
+    "family_id": 12300,
+    "skill_group_id": 12300,
+    "name": "Forest Keeper",
+    "image_filename": "unit_icon_0010_2_1.png",
+    "element": "Fire",
+    "archetype": "Defense",
+    "base_stars": 1,
+    "natural_stars": 1,
+    "obtainable": true,
+    "can_awaken": false,
+    "awaken_level": 0,
+    "awaken_bonus": "",
+    "skills": [
+      4
+    ],
+    "skill_ups_to_max": 7,
+    "leader_skill": null,
+    "homunculus_skills": [],
+    "base_hp": 1170,
+    "base_attack": 66,
+    "base_defense": 96,
+    "speed": 88,
+    "crit_rate": 15,
+    "crit_damage": 50,
+    "resistance": 15,
+    "accuracy": 0,
+    "raw_hp": 39,
+    "raw_attack": 33,
+    "raw_defense": 48,
+    "max_lvl_hp": 6420,
+    "max_lvl_attack": 362,
+    "max_lvl_defense": 527,
+    "awakens_from": null,
+    "awakens_to": null,
+    "awaken_cost": [],
+    "transforms_to": null,
+    "source": [
+      {
+        "id": 36,
+        "url": "https://swarfarm.com/api/v2/monster-sources/36/?format=json",
+        "name": "Magic Shop",
+        "description": "",
+        "farmable_source": false
+      },
+      {
+        "id": 39,
+        "url": "https://swarfarm.com/api/v2/monster-sources/39/?format=json",
+        "name": "Unknown Scroll or Social Summon",
+        "description": "",
+        "farmable_source": false
+      }
+    ],
+    "fusion_food": false,
+    "homunculus": false,
+    "craft_cost": null,
+    "craft_materials": []
+  },
+  "awakenedSample": {
+    "id": 10812,
+    "name": "Bremis",
+    "displayName": "Bremis（火）",
+    "aliases": [
+      "ブレミス"
+    ],
+    "element": "火",
+    "image": "images/unit_icon_0003_1_0.png"
+  },
+  "missingSamples": []
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>サマナーズウォー 占領戦 攻め防衛検索ツール</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>サマナーズウォー 占領戦 攻め防衛検索ツール</h1>
+        <p class="subtitle">スマホ登録向け最適化 / 覚醒後のみ / リーダー固定</p>
+      </div>
+      <div class="topbar-status">
+        <span id="monsterCountBadge" class="badge">モンスター: 読み込み中...</span>
+        <span id="battleCountBadge" class="badge">攻めデータ: 読み込み中...</span>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="searchTab">防衛検索</button>
+      <button class="tab-btn" data-tab="registerTab">攻めデータ登録</button>
+    </nav>
+
+    <main class="main-content">
+      <section id="searchTab" class="tab-panel active">
+        <div class="page-grid">
+          <aside class="panel left-panel">
+            <h2>防衛を選択</h2>
+
+            <div class="section-label">選択中の防衛（左がリーダー）</div>
+            <div id="searchDefenseSlots" class="slots"></div>
+
+            <div class="toolbar-row sticky-action-row">
+              <button id="clearSearchDefenseBtn" class="secondary-btn">防衛クリア</button>
+              <button id="searchDefenseBtn" class="primary-btn">この防衛で検索</button>
+            </div>
+
+            <div class="section-label">モンスター検索</div>
+            <input
+              id="searchMonsterInput"
+              class="text-input"
+              type="text"
+              placeholder="名前 / 日本語名 / 通称"
+              autocomplete="off"
+            />
+
+            <div class="filter-grid two-col">
+              <div>
+                <label class="input-label" for="searchStarFilter">星フィルタ</label>
+                <select id="searchStarFilter" class="select-input">
+                  <option value="all">すべて</option>
+                  <option value="5">★5</option>
+                  <option value="4">★4</option>
+                  <option value="3">★3</option>
+                  <option value="2">★2</option>
+                  <option value="1">★1</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="input-label" for="searchElementFilter">属性フィルタ</label>
+                <select id="searchElementFilter" class="select-input">
+                  <option value="all">すべて</option>
+                  <option value="火">火</option>
+                  <option value="水">水</option>
+                  <option value="風">風</option>
+                  <option value="光">光</option>
+                  <option value="闇">闇</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="searchMonsterResultInfo" class="small-note"></div>
+            <div id="searchMonsterList" class="monster-grid"></div>
+          </aside>
+
+          <section class="panel right-panel">
+            <div class="result-header">
+              <h2>攻め候補</h2>
+              <div class="sort-row">
+                <label for="sortSelect">並び順</label>
+                <select id="sortSelect" class="select-input">
+                  <option value="winRate">勝率順</option>
+                  <option value="score">おすすめ順</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="searchSummary" class="summary-box">
+              防衛を3体選んで「この防衛で検索」を押してください。
+            </div>
+
+            <div id="battleResults" class="result-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="registerTab" class="tab-panel">
+        <div class="page-grid">
+          <aside class="panel left-panel register-panel">
+            <h2>攻めデータ登録</h2>
+
+            <div class="mobile-register-sticky">
+              <div class="section-label">防衛3体（左がリーダー）</div>
+              <div id="registerDefenseSlots" class="slots compact-slots"></div>
+
+              <div class="section-label">攻め3体（左がリーダー）</div>
+              <div id="registerAttackSlots" class="slots compact-slots"></div>
+
+              <div class="toolbar-row wrap">
+                <button id="clearRegisterDefenseBtn" class="secondary-btn">防衛クリア</button>
+                <button id="clearRegisterAttackBtn" class="secondary-btn">攻めクリア</button>
+              </div>
+
+              <div class="form-grid one-col">
+                <div>
+                  <label class="input-label" for="winRateInput">勝率</label>
+                  <input id="winRateInput" class="text-input" type="number" min="0" max="100" placeholder="例: 92" />
+                </div>
+              </div>
+
+              <div class="toolbar-row wrap">
+                <button id="addBattleBtn" class="primary-btn">登録リストに追加</button>
+                <button id="exportAddedBattlesBtn" class="secondary-btn">追加分だけJSON出力</button>
+                <button id="exportMergedBattlesBtn" class="success-btn">統合版 battles.json を出力</button>
+              </div>
+            </div>
+
+            <div id="registerMessage" class="message-box"></div>
+
+            <hr class="divider" />
+
+            <div class="section-label">登録用モンスター検索</div>
+            <div class="segment-row">
+              <button class="segment-btn active" data-register-target="defense">防衛に追加</button>
+              <button class="segment-btn" data-register-target="attack">攻めに追加</button>
+            </div>
+
+            <input
+              id="registerMonsterInput"
+              class="text-input"
+              type="text"
+              placeholder="登録用モンスター検索"
+              autocomplete="off"
+            />
+
+            <div class="filter-grid two-col">
+              <div>
+                <label class="input-label" for="registerStarFilter">星フィルタ</label>
+                <select id="registerStarFilter" class="select-input">
+                  <option value="all">すべて</option>
+                  <option value="5">★5</option>
+                  <option value="4">★4</option>
+                  <option value="3">★3</option>
+                  <option value="2">★2</option>
+                  <option value="1">★1</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="input-label" for="registerElementFilter">属性フィルタ</label>
+                <select id="registerElementFilter" class="select-input">
+                  <option value="all">すべて</option>
+                  <option value="火">火</option>
+                  <option value="水">水</option>
+                  <option value="風">風</option>
+                  <option value="光">光</option>
+                  <option value="闇">闇</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="registerMonsterResultInfo" class="small-note"></div>
+            <div id="registerMonsterList" class="monster-grid"></div>
+          </aside>
+
+          <section class="panel right-panel">
+            <div class="result-header">
+              <h2>今回追加したデータ</h2>
+              <div class="badge-group">
+                <span id="addedCountBadge" class="badge">追加件数: 0</span>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              同じ防衛＋攻めがある場合は、<br />
+              <strong>winRate が高い方だけ残します。</strong>
+            </div>
+
+            <div id="addedBattleList" class="result-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
